@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0c1219"/>
+      <stop offset="0.55" stop-color="#17222e"/>
+      <stop offset="1" stop-color="#2b3a49"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#5d8392" stop-opacity="0.42"/>
+      <stop offset="1" stop-color="#5d8392" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="vignette" cx="0.5" cy="0.48" r="0.78">
+      <stop offset="0.45" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0.58"/>
+    </radialGradient>
+    <filter id="blur"><feGaussianBlur stdDeviation="55"/></filter>
+    <filter id="noise">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+  </defs>
+
+  <rect width="1600" height="900" fill="url(#bg)"/>
+  <ellipse cx="1280" cy="120" rx="440" ry="320" fill="url(#glow)" filter="url(#blur)"/>
+  <ellipse cx="260" cy="820" rx="440" ry="300" fill="url(#glow)" filter="url(#blur)" opacity="0.45"/>
+
+  <g opacity="0.16" fill="none" stroke="#a9c9d3" stroke-width="2">
+    <path d="M120 210h230v120H120z"/>
+    <path d="M120 210h60"/>
+    <path d="M120 260h230"/>
+    <path d="M175 330v70h160v-70"/>
+    <path d="M255 330v70"/>
+    <path d="M175 400v60h160v-60"/>
+    <path d="M1300 540h190v110h-190z"/>
+    <path d="M1300 590h190"/>
+    <path d="M1345 650v55h100v-55"/>
+    <path d="M1395 650v55"/>
+    <circle cx="255" cy="330" r="5" fill="#a9c9d3"/>
+    <circle cx="1395" cy="650" r="5" fill="#a9c9d3"/>
+  </g>
+
+  <g opacity="0.09" fill="none" stroke="#d4e6eb" stroke-width="1">
+    <path d="M0 720c240-90 380 40 620-40s420-160 660-90 240 40 320 20"/>
+    <path d="M0 760c260-80 380 50 640-30s400-150 640-80 220 30 320 10"/>
+    <path d="M0 800c280-70 380 60 660-20s380-140 620-70 220 20 320 0"/>
+  </g>
+
+  <g opacity="0.2" font-family="PT Mono, monospace" font-size="30" fill="#bcd7df">
+    <text x="1130" y="300">{</text>
+    <text x="430" y="680">}</text>
+    <text x="1000" y="760">class Hero:</text>
+  </g>
+
+  <rect width="1600" height="900" filter="url(#noise)" opacity="0.045"/>
+  <rect width="1600" height="900" fill="url(#vignette)"/>
+</svg>

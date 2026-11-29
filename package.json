@@ -1,0 +1,24 @@
+{
+  "name": "presentations",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=22.22.0"
+  },
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "build": "node scripts/build.mjs",
+    "build:local": "node scripts/build.mjs --local",
+    "preview": "node scripts/serve.mjs",
+    "check": "node scripts/build.mjs --local && node scripts/check.mjs"
+  },
+  "dependencies": {
+    "@slidev/cli": "^53.2.1",
+    "@slidev/theme-seriph": "^0.25.0",
+    "vue": "^3.5.46"
+  },
+  "devDependencies": {
+    "gray-matter": "^4.0.3",
+    "playwright-core": "^1.65.1"
+  }
+}

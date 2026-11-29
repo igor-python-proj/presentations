@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#120f0c"/>
+      <stop offset="0.52" stop-color="#241b14"/>
+      <stop offset="1" stop-color="#4a3624"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#d29a5b" stop-opacity="0.4"/>
+      <stop offset="1" stop-color="#d29a5b" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="vignette" cx="0.5" cy="0.48" r="0.78">
+      <stop offset="0.45" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0.6"/>
+    </radialGradient>
+    <filter id="blur"><feGaussianBlur stdDeviation="55"/></filter>
+    <filter id="noise">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+  </defs>
+
+  <rect width="1600" height="900" fill="url(#bg)"/>
+  <ellipse cx="1320" cy="760" rx="460" ry="320" fill="url(#glow)" filter="url(#blur)"/>
+  <ellipse cx="240" cy="120" rx="420" ry="300" fill="url(#glow)" filter="url(#blur)" opacity="0.4"/>
+
+  <g opacity="0.2" fill="none" stroke="#e2b787" stroke-width="3" stroke-linecap="round">
+    <path d="M170 120v230c0 40 32 72 72 72h120c40 0 72 32 72 72v160"/>
+    <path d="M242 120v150c0 32 26 58 58 58h210c32 0 58 26 58 58v90"/>
+    <path d="M1210 690v-150c0-40 32-72 72-72h120c40 0 72-32 72-72V220"/>
+    <path d="M1340 690v-90c0-32 26-58 58-58h90"/>
+  </g>
+
+  <g fill="#f0d2ad" opacity="0.55">
+    <circle cx="170" cy="120" r="9"/>
+    <circle cx="170" cy="350" r="7"/>
+    <circle cx="434" cy="494" r="9"/>
+    <circle cx="434" cy="654" r="7"/>
+    <circle cx="242" cy="120" r="7"/>
+    <circle cx="242" cy="270" r="9"/>
+    <circle cx="568" cy="328" r="7"/>
+    <circle cx="1210" cy="690" r="9"/>
+    <circle cx="1210" cy="540" r="7"/>
+    <circle cx="1402" cy="468" r="9"/>
+    <circle cx="1488" cy="220" r="7"/>
+    <circle cx="1340" cy="690" r="7"/>
+    <circle cx="1488" cy="542" r="7"/>
+  </g>
+
+  <g opacity="0.1" fill="none" stroke="#f6e3ca" stroke-width="1">
+    <path d="M0 720c240-90 380 40 620-40s420-160 660-90 240 40 320 20"/>
+    <path d="M0 760c260-80 380 50 640-30s400-150 640-80 220 30 320 10"/>
+    <path d="M0 800c280-70 380 60 660-20s380-140 620-70 220 20 320 0"/>
+  </g>
+
+  <g opacity="0.16" font-family="PT Mono, monospace" font-size="28" fill="#f6e3ca">
+    <text x="1030" y="800">git commit -m "..."</text>
+    <text x="210" y="730">git push</text>
+    <text x="1190" y="330">main</text>
+  </g>
+
+  <rect width="1600" height="900" filter="url(#noise)" opacity="0.05"/>
+  <rect width="1600" height="900" fill="url(#vignette)"/>
+</svg>
