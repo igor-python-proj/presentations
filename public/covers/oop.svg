@@ -1,56 +1,51 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#0c1219"/>
-      <stop offset="0.55" stop-color="#17222e"/>
-      <stop offset="1" stop-color="#2b3a49"/>
+      <stop offset="0" stop-color="#112637"/>
+      <stop offset="0.55" stop-color="#101a28"/>
+      <stop offset="1" stop-color="#172e40"/>
     </linearGradient>
     <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
-      <stop offset="0" stop-color="#5d8392" stop-opacity="0.42"/>
-      <stop offset="1" stop-color="#5d8392" stop-opacity="0"/>
+      <stop offset="0" stop-color="#4ba9bd" stop-opacity="0.36"/>
+      <stop offset="1" stop-color="#4ba9bd" stop-opacity="0"/>
     </radialGradient>
-    <radialGradient id="vignette" cx="0.5" cy="0.48" r="0.78">
-      <stop offset="0.45" stop-color="#000000" stop-opacity="0"/>
-      <stop offset="1" stop-color="#000000" stop-opacity="0.58"/>
-    </radialGradient>
-    <filter id="blur"><feGaussianBlur stdDeviation="55"/></filter>
-    <filter id="noise">
-      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/>
-      <feColorMatrix type="saturate" values="0"/>
-    </filter>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M0 40V0h40" fill="none" stroke="#a6d2e1" stroke-opacity="0.09"/>
+      <circle r="2" fill="#a6d2e1" fill-opacity="0.17"/>
+    </pattern>
+    <path id="plate" d="M0 120 176 18 364 126 188 228Z"/>
   </defs>
 
   <rect width="1600" height="900" fill="url(#bg)"/>
-  <ellipse cx="1280" cy="120" rx="440" ry="320" fill="url(#glow)" filter="url(#blur)"/>
-  <ellipse cx="260" cy="820" rx="440" ry="300" fill="url(#glow)" filter="url(#blur)" opacity="0.45"/>
+  <ellipse cx="240" cy="320" rx="520" ry="480" fill="url(#glow)"/>
+  <path d="M0 0h480v650H0zM1120 520h480v380h-480z" fill="url(#grid)"/>
 
-  <g opacity="0.16" fill="none" stroke="#a9c9d3" stroke-width="2">
-    <path d="M120 210h230v120H120z"/>
-    <path d="M120 210h60"/>
-    <path d="M120 260h230"/>
-    <path d="M175 330v70h160v-70"/>
-    <path d="M255 330v70"/>
-    <path d="M175 400v60h160v-60"/>
-    <path d="M1300 540h190v110h-190z"/>
-    <path d="M1300 590h190"/>
-    <path d="M1345 650v55h100v-55"/>
-    <path d="M1395 650v55"/>
-    <circle cx="255" cy="330" r="5" fill="#a9c9d3"/>
-    <circle cx="1395" cy="650" r="5" fill="#a9c9d3"/>
+  <!-- Exploded view with guide lines and matching parts on each level. -->
+  <g transform="translate(72 100)" stroke="#77d5e5" stroke-linejoin="round">
+    <path d="M0 120v330M176 18v330M364 126v330M188 228v330" stroke-opacity="0.48" stroke-dasharray="4 10"/>
+    <g stroke-width="2">
+      <use href="#plate" y="314" fill="#142c3b" stroke-opacity="0.54"/>
+      <path d="M0 434v16l188 108 176-102v-16M188 542v16" fill="none" stroke-opacity="0.43"/>
+      <use href="#plate" y="164" fill="#173646" fill-opacity="0.74" stroke-opacity="0.66"/>
+      <use href="#plate" fill="#225267" fill-opacity="0.73" stroke-opacity="0.84"/>
+      <path d="m124 121 55-32 64 37-55 32z" fill="#77d5e5" fill-opacity="0.13" stroke-opacity="0.68"/>
+      <path d="M188 158v74m-64-111v76m119-71v76" fill="none" stroke-opacity="0.43" stroke-dasharray="4 7"/>
+      <path d="m92 288 35-20 40 23-35 20zm120 10 34-20 40 23-34 20z" fill="#77d5e5" fill-opacity="0.19" stroke-opacity="0.6"/>
+    </g>
+    <g fill="#a5ecf2" stroke="none">
+      <circle cx="0" cy="120" r="4"/><circle cx="364" cy="126" r="4"/>
+      <circle cx="188" cy="228" r="4"/><circle cx="188" cy="392" r="4"/>
+    </g>
   </g>
 
-  <g opacity="0.09" fill="none" stroke="#d4e6eb" stroke-width="1">
-    <path d="M0 720c240-90 380 40 620-40s420-160 660-90 240 40 320 20"/>
-    <path d="M0 760c260-80 380 50 640-30s400-150 640-80 220 30 320 10"/>
-    <path d="M0 800c280-70 380 60 660-20s380-140 620-70 220 20 320 0"/>
+  <!-- A separate plan view of the same square socket. -->
+  <g transform="translate(1320 695)" fill="none" stroke="#94cde2">
+    <path d="M-135 0h270M0-135v270" stroke-opacity="0.45" stroke-dasharray="16 5 3 5"/>
+    <rect x="-82" y="-82" width="164" height="164" stroke-opacity="0.36"/>
+    <circle r="76" stroke-opacity="0.28"/>
+    <circle r="54" stroke-opacity="0.54"/>
+    <rect x="-24" y="-24" width="48" height="48" fill="#94cde2" fill-opacity="0.13" stroke-opacity="0.66"/>
+    <path d="M-82-104H82m-164-6v12m164-12v12M104-82V82m-6-164h12m-12 164h12" stroke-opacity="0.37"/>
+    <path d="M-130 105v14h-14m274-14v14h14" stroke-opacity="0.56"/>
   </g>
-
-  <g opacity="0.2" font-family="PT Mono, monospace" font-size="30" fill="#bcd7df">
-    <text x="1130" y="300">{</text>
-    <text x="430" y="680">}</text>
-    <text x="1000" y="760">class Hero:</text>
-  </g>
-
-  <rect width="1600" height="900" filter="url(#noise)" opacity="0.045"/>
-  <rect width="1600" height="900" fill="url(#vignette)"/>
 </svg>

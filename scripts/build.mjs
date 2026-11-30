@@ -1,7 +1,7 @@
 import { spawnSync } from 'node:child_process'
 import fs from 'node:fs'
 import path from 'node:path'
-import { ROOT, basePath, listDecks } from './lib.mjs'
+import { ROOT, basePath, listDecks, shuffledCovers } from './lib.mjs'
 
 const local = process.argv.includes('--local')
 const base = local ? '/' : basePath()
@@ -19,6 +19,9 @@ if (!fs.existsSync(cli)) {
   process.exit(1)
 }
 
+const covers = decks.some((deck) => deck.data.background === 'random') ? shuffledCovers() : []
+let coverIndex = 0
+
 fs.rmSync(dist, { recursive: true, force: true })
 fs.mkdirSync(dist, { recursive: true })
 
@@ -27,13 +30,14 @@ console.log(`Сборка ${decks.length} колод(ы), base = ${base}\n`)
 for (const deck of decks) {
   const out = path.join(dist, deck.slug)
   const deckBase = `${base}${deck.slug}/`
+  const cover = deck.data.background === 'random' ? covers[coverIndex++ % covers.length] : undefined
 
   console.log(`▶ ${deck.file} → ${path.relative(ROOT, out)} (${deckBase})`)
 
   const result = spawnSync(
     process.execPath,
     [cli, 'build', deck.file, '--out', out, '--base', deckBase, '--router-mode', 'hash'],
-    { cwd: ROOT, stdio: 'inherit' },
+    { cwd: ROOT, stdio: 'inherit', env: { ...process.env, SLIDEV_LESSON_COVER: cover } },
   )
 
   if (result.status !== 0) {

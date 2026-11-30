@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#241936"/>
+      <stop offset="0.55" stop-color="#161224"/>
+      <stop offset="1" stop-color="#342344"/>
+    </linearGradient>
+    <radialGradient id="scope">
+      <stop offset="0" stop-color="#a67ee8" stop-opacity="0.33"/>
+      <stop offset="1" stop-color="#a67ee8" stop-opacity="0"/>
+    </radialGradient>
+    <circle id="pad" r="5" fill="#21192e" stroke="#d3b3f4" stroke-width="2"/>
+  </defs>
+
+  <rect width="1600" height="900" fill="url(#bg)"/>
+  <ellipse cx="1280" cy="465" rx="500" ry="460" fill="url(#scope)"/>
+
+  <g fill="none" stroke="#c8acf4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <!-- One incoming signal meets a switch, then branches to three outputs. -->
+    <path d="M0 235h61l21-26 25 53 26-71 24 44h72l28 28h55v347l68 68h264l37 37h390l53-53h101V508"
+      stroke="#d0a3f5" stroke-width="3" opacity="0.67"/>
+    <path d="M312 333h-90l-28 28H77m235 111h37l38 38v108l39 39h120m-321 21h-89l-50 50H0"
+      opacity="0.32"/>
+    <path d="M312 610h-35l-52 68v96l30 30h150" stroke-dasharray="3 9" opacity="0.47"/>
+    <path d="M1162 436h-94l-46-46H940m347-11 44-44v-96l39-39h240m-310 244h128l39 39h143m-329 14 55 55v95l45 45h229"
+      opacity="0.65"/>
+    <path d="M1331 267h101l40 40h110m-246 301h106l42 42h116" opacity="0.33"/>
+
+    <!-- A circular switch drawn like an instrument dial. -->
+    <g transform="translate(1232 440)">
+      <circle r="105" stroke-dasharray="1 8" stroke-width="3" opacity="0.55"/>
+      <circle r="84" opacity="0.31"/>
+      <path d="M-73 0a73 73 0 0 1 118-57m27 68a73 73 0 0 1-72 62m-43-14a73 73 0 0 1-25-32"
+        stroke-width="4" opacity="0.81"/>
+      <circle r="45" fill="#39254f" fill-opacity="0.72" opacity="0.88"/>
+      <path d="M-22 14H-8L15-16h15" stroke="#eeaff4" stroke-width="4"/>
+      <circle cx="-22" cy="14" r="4" fill="#eeaff4"/>
+      <circle cx="30" cy="-16" r="4" fill="#eeaff4"/>
+    </g>
+
+    <g opacity="0.86">
+      <use href="#pad" x="77" y="361"/><use href="#pad" x="312" y="333"/>
+      <use href="#pad" x="312" y="472"/><use href="#pad" x="405" y="804"/>
+      <use href="#pad" x="546" y="657"/><use href="#pad" x="940" y="390"/>
+      <use href="#pad" x="1331" y="267"/><use href="#pad" x="1428" y="444"/>
+      <use href="#pad" x="1336" y="608"/>
+    </g>
+  </g>
+</svg>

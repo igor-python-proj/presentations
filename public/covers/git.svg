@@ -1,64 +1,49 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#120f0c"/>
-      <stop offset="0.52" stop-color="#241b14"/>
-      <stop offset="1" stop-color="#4a3624"/>
+      <stop offset="0" stop-color="#251915"/>
+      <stop offset="0.58" stop-color="#1e1618"/>
+      <stop offset="1" stop-color="#462817"/>
     </linearGradient>
     <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
-      <stop offset="0" stop-color="#d29a5b" stop-opacity="0.4"/>
-      <stop offset="1" stop-color="#d29a5b" stop-opacity="0"/>
+      <stop offset="0" stop-color="#dd7b42" stop-opacity="0.32"/>
+      <stop offset="1" stop-color="#dd7b42" stop-opacity="0"/>
     </radialGradient>
-    <radialGradient id="vignette" cx="0.5" cy="0.48" r="0.78">
-      <stop offset="0.45" stop-color="#000000" stop-opacity="0"/>
-      <stop offset="1" stop-color="#000000" stop-opacity="0.6"/>
-    </radialGradient>
-    <filter id="blur"><feGaussianBlur stdDeviation="55"/></filter>
-    <filter id="noise">
-      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/>
-      <feColorMatrix type="saturate" values="0"/>
-    </filter>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="12" r="1.3" fill="#e8b99e" fill-opacity="0.26"/>
+    </pattern>
+    <circle id="stop" r="7" fill="#2c1d18" stroke-width="3"/>
+    <circle id="junction" r="12" fill="#2c1d18" stroke-width="3"/>
+    <path id="trunk" d="M-20 730H245Q280 730 307 703L380 630Q406 604 445 604H1240Q1279 604 1307 576L1437 446Q1468 415 1468 374V-20"/>
   </defs>
 
   <rect width="1600" height="900" fill="url(#bg)"/>
-  <ellipse cx="1320" cy="760" rx="460" ry="320" fill="url(#glow)" filter="url(#blur)"/>
-  <ellipse cx="240" cy="120" rx="420" ry="300" fill="url(#glow)" filter="url(#blur)" opacity="0.4"/>
+  <ellipse cx="1270" cy="670" rx="560" ry="450" fill="url(#glow)"/>
+  <path d="M0 0h360v355H0zM1320 600h280v300h-280z" fill="url(#dots)"/>
 
-  <g opacity="0.2" fill="none" stroke="#e2b787" stroke-width="3" stroke-linecap="round">
-    <path d="M170 120v230c0 40 32 72 72 72h120c40 0 72 32 72 72v160"/>
-    <path d="M242 120v150c0 32 26 58 58 58h210c32 0 58 26 58 58v90"/>
-    <path d="M1210 690v-150c0-40 32-72 72-72h120c40 0 72-32 72-72V220"/>
-    <path d="M1340 690v-90c0-32 26-58 58-58h90"/>
+  <!-- A transit map: side routes split, rejoin or end at a terminal. -->
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <use href="#trunk" stroke="#f49c5b" stroke-width="18" opacity="0.09"/>
+    <use href="#trunk" stroke="#f49c5b" stroke-width="5" opacity="0.79"/>
+    <path d="M245 730C320 730 319 821 400 821H650C762 821 756 604 870 604"
+      stroke="#c987b7" stroke-width="4" opacity="0.72"/>
+    <path d="M-20 188H160Q203 188 235 220L327 312Q355 340 355 382V520Q355 604 445 604"
+      stroke="#e9b984" stroke-width="4" opacity="0.69"/>
+    <path d="M1468 230C1468 177 1425 138 1372 138H1035"
+      stroke="#c987b7" stroke-width="4" opacity="0.73"/>
+    <path d="M1093 604C1180 604 1162 748 1253 748H1620"
+      stroke="#e9b984" stroke-width="4" opacity="0.68"/>
+    <path d="M1035 138H914M650 821h132m601-73h143"
+      stroke="#f4c3a1" stroke-width="2" stroke-dasharray="1 9" opacity="0.48"/>
   </g>
 
-  <g fill="#f0d2ad" opacity="0.55">
-    <circle cx="170" cy="120" r="9"/>
-    <circle cx="170" cy="350" r="7"/>
-    <circle cx="434" cy="494" r="9"/>
-    <circle cx="434" cy="654" r="7"/>
-    <circle cx="242" cy="120" r="7"/>
-    <circle cx="242" cy="270" r="9"/>
-    <circle cx="568" cy="328" r="7"/>
-    <circle cx="1210" cy="690" r="9"/>
-    <circle cx="1210" cy="540" r="7"/>
-    <circle cx="1402" cy="468" r="9"/>
-    <circle cx="1488" cy="220" r="7"/>
-    <circle cx="1340" cy="690" r="7"/>
-    <circle cx="1488" cy="542" r="7"/>
+  <g stroke="#f5c5a2" opacity="0.9">
+    <use href="#stop" x="92" y="188"/><use href="#stop" x="355" y="411"/>
+    <use href="#stop" x="117" y="730"/><use href="#stop" x="1035" y="138"/>
+    <use href="#stop" x="520" y="821"/><use href="#stop" x="1253" y="748"/>
+    <use href="#stop" x="1468" y="95"/><use href="#stop" x="1392" y="491"/>
+    <use href="#junction" x="245" y="730"/><use href="#junction" x="445" y="604"/>
+    <use href="#junction" x="870" y="604"/><use href="#junction" x="1093" y="604"/>
+    <use href="#junction" x="1468" y="230"/>
   </g>
-
-  <g opacity="0.1" fill="none" stroke="#f6e3ca" stroke-width="1">
-    <path d="M0 720c240-90 380 40 620-40s420-160 660-90 240 40 320 20"/>
-    <path d="M0 760c260-80 380 50 640-30s400-150 640-80 220 30 320 10"/>
-    <path d="M0 800c280-70 380 60 660-20s380-140 620-70 220 20 320 0"/>
-  </g>
-
-  <g opacity="0.16" font-family="PT Mono, monospace" font-size="28" fill="#f6e3ca">
-    <text x="1030" y="800">git commit -m "..."</text>
-    <text x="210" y="730">git push</text>
-    <text x="1190" y="330">main</text>
-  </g>
-
-  <rect width="1600" height="900" filter="url(#noise)" opacity="0.05"/>
-  <rect width="1600" height="900" fill="url(#vignette)"/>
 </svg>

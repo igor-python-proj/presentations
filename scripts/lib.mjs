@@ -24,6 +24,25 @@ export function listDecks() {
     .filter((deck) => !deck.data.draft)
 }
 
+export function shuffledCovers() {
+  const covers = fs.readdirSync(path.join(ROOT, 'public', 'covers'), { withFileTypes: true })
+    .filter((entry) => entry.isFile() && /\.svg$/i.test(entry.name))
+    .map((entry) => `/covers/${encodeURIComponent(entry.name)}`)
+
+  if (!covers.length) {
+    throw new Error('Для случайных обложек добавьте хотя бы один SVG в public/covers/.')
+  }
+
+  for (let i = covers.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1))
+    const cover = covers[i]
+    covers[i] = covers[j]
+    covers[j] = cover
+  }
+
+  return covers
+}
+
 export function basePath() {
   const override = process.env.BASE_PATH
   if (override) return normalizeBase(override)

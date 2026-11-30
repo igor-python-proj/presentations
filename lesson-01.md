@@ -5,7 +5,7 @@ kind: lesson
 lesson: 1
 order: 1
 summary: Введение в ООП, классы, объекты, Git и GitHub
-background: /covers/oop.svg
+background: random
 class: text-center
 mdc: true
 transition: fade-out

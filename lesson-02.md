@@ -5,7 +5,7 @@ kind: lesson
 lesson: 2
 order: 2
 summary: Команды Git, наследование и полиморфизм
-background: /covers/git.svg
+background: random
 class: text-center
 mdc: true
 transition: fade-out

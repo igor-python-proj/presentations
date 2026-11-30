@@ -5,7 +5,7 @@ kind: lesson
 lesson: 3
 order: 1
 summary: Инкапсуляция, абстракция и полиморфизм в Python
-background: /covers/oop.svg
+background: random
 class: text-center
 mdc: true
 transition: fade-out

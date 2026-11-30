@@ -63,7 +63,7 @@ kind: lesson
 lesson: 3
 order: 3
 summary: SQL, таблицы и выборки
-background: /covers/db.svg
+background: random
 class: text-center
 mdc: true
 transition: fade-out
@@ -71,7 +71,7 @@ colorSchema: light
 ---
 ```
 
-3. Добавьте обложку и слайды. Если урок собирается из тем:
+3. Добавьте слайды. При сборке `background: random` распределяет SVG из `public/covers/` между уроками без повторов, пока хватает обложек. В `npm run dev` обложка выбирается при запуске. Если урок собирается из тем:
 
 ```md
 ---
@@ -117,7 +117,7 @@ colorSchema: light
 | `lesson` | Номер урока для группировки |
 | `order` | Порядок внутри урока |
 | `summary` | Короткое описание для индекса |
-| `background` | Обложка для первого слайда урока |
+| `background` | `random` для случайной обложки или путь к конкретному SVG, например `/covers/oop.svg` |
 | `class` | `text-center` для обложки |
 | `mdc` | Включает MDC-синтаксис (`v-mark`, компоненты) |
 | `transition` | `fade-out` как в референсе |
