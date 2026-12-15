@@ -61,6 +61,8 @@ GROUP BY author_id;
 Для каждого автора — количество его книг и средняя цена.
 
 ---
+layout: two-cols
+---
 
 ## GROUP BY: как это работает
 
@@ -71,6 +73,8 @@ GROUP BY author_id;
 | 1 | 1 | 100 |
 | 2 | 1 | 150 |
 | 3 | 2 | 120 |
+
+::right::
 
 После `GROUP BY author_id`:
 

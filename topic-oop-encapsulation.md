@@ -75,7 +75,7 @@ class Car:
         # setter
         if self.__speed + acc > self.max_speed:
             raise ValueError(
-                "Скорость не может быть больше максимальной"
+                "Скорость выше максимальной"
             )
         else:
             self.__speed += acc
@@ -111,7 +111,7 @@ class Car:
     def speed(self, value):
         # setter
         if value > self.max_speed:
-            raise ValueError("Скорость не может быть больше максимальной")
+            raise ValueError("Скорость выше максимальной")
         else:
             self.__speed = value
 ```
