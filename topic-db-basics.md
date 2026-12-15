@@ -50,7 +50,11 @@ colorSchema: light
 
 </v-clicks>
 
+<v-click>
+
 Примеры СУБД: PostgreSQL, MySQL, SQLite.
+
+</v-click>
 
 ---
 
@@ -103,4 +107,8 @@ colorSchema: light
 
 </v-clicks>
 
+<v-click>
+
 Отлично подходит для небольших приложений, прототипов и мобильных устройств.
+
+</v-click>

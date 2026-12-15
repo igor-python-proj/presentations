@@ -38,7 +38,11 @@ colorSchema: light
 
 </v-clicks>
 
+<v-click>
+
 У каждой книги один автор: в таблице `books` храним `author_id`, который указывает на автора в `authors`.
+
+</v-click>
 
 ---
 layout: two-cols

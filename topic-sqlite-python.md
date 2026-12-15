@@ -116,12 +116,16 @@ for row in result:
 
 </v-clicks>
 
+<v-click>
+
 ```sql
 CREATE TABLE students (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     name TEXT NOT NULL
 );
 ```
+
+</v-click>
 
 ---
 
